@@ -24,37 +24,127 @@
             <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
 
-        <!--Header-->
-        <Border Grid.Row="0" Grid.ColumnSpan="3" Margin="5" BorderBrush="Black" BorderThickness="1" >
-            <TextBlock Text="Header" HorizontalAlignment="Center" />
-        </Border>
+        <!--Header ROW 0-->
+        <Grid Grid.Row="0" Grid.ColumnSpan="3" Margin="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>  <!--Name-->
+                <ColumnDefinition Width="*"/>     <!--space-->
+                <ColumnDefinition Width="Auto"/>  <!--HP-->
+            </Grid.ColumnDefinitions>
+            <!--name-->
+            <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1" Margin="2" Padding="5">
+                <TextBlock x:Name="NameTextBlock" Text="name" VerticalAlignment="Center" HorizontalAlignment="Center" />
+            </Border>
+            <!--Space-->
+            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1" Margin="2" Padding="5">
+                <Button Content="Choose Pokemon" Click="OpenSelectionWindowClick"/>
+            </Border>
+            <!--HP-->
+            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1" Margin="2" Padding="5">
+                <TextBlock x:Name="HPTextblock" Text="hp" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Border>
+        </Grid>
         
-        <!--IMG area-->
-        <Border Grid.Row="1" Grid.ColumnSpan="3" Margin="5" BorderBrush="Black" BorderThickness="1">
-            <Rectangle Width="200" Height="200" Fill="DarkGray" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        <!--IMG area ROW1-->
+        <Border Grid.Row="1" Grid.ColumnSpan="3" Margin="6" BorderBrush="Black" BorderThickness="1" Background="LightGray" >
+            <Rectangle x:Name="ImageRectangle" Width="220" Height="220" Fill="DarkGray" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         </Border>
 
         <!--Sub info-->
-        <Border Grid.Row="2" Grid.ColumnSpan="3" Margin="5" BorderBrush="Black" BorderThickness="1">
-            <TextBlock Text="Subinfo" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <Border Grid.Row="2" Grid.ColumnSpan="3" Margin="6" BorderBrush="Black" BorderThickness="1">
+            <TextBlock x:Name="SubInfoText" Text="subinfo}" TextAlignment="Center" />
         </Border>
 
-        <!--Move 1-->
-        <Border Grid.Row="3" Grid.ColumnSpan="3" Margin="5" BorderBrush="Black" BorderThickness="1" >
-            <TextBlock Text="Move 1" HorizontalAlignment="Center" VerticalAlignment="Center"/> 
-        </Border>
+        <!--Move 1 ROW 3-->
+        <Grid Grid.Row="3" Grid.ColumnSpan="3" Margin="6" >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!--ATTACK HEADER-->
+                <RowDefinition Height="Auto"/><!--ATTACK Description-->
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/> <!--Icon-->
+                <ColumnDefinition Width="*"/>    <!--Name-->
+                <ColumnDefinition Width="Auto"/> <!--Damage-->
+            </Grid.ColumnDefinitions>
+            <!--Header Row-->
+            <Border Grid.Row="0" Grid.Column="0" BorderBrush="Black" BorderThickness="1" Padding="5" Margin="2">
+                <TextBlock x:Name="Attack1IconTextBlock" Text="Icon"/>
+            </Border>
+            <Border Grid.Row="0" Grid.Column="1" BorderBrush="Black" BorderThickness="1" Padding="5" Margin="2">
+                <TextBlock x:Name="Attack1Name1block" Text="A Name" TextAlignment="Center"/>
+            </Border>
+            <Border Grid.Row="0" Grid.Column="2" BorderBrush="Black" BorderThickness="1" Padding="5" Margin="2">
+                <TextBlock x:Name="Attack1DamageTextBlock1" Text="A Damge"/>
+            </Border>
+            <!--Description -->
+            <Border Grid.Row="1" Grid.ColumnSpan="3" Grid.Column="0" BorderBrush="Black" BorderThickness="1" Padding="5" Margin="2">
+                <TextBlock x:Name="Attack1Description1TextBlock" Text="A description" TextWrapping="Wrap"/>
+            </Border>
+        </Grid>
         <!--Move 2-->
-        <Border Grid.Row="4" Grid.ColumnSpan="3" Margin="5" BorderBrush="Gray" BorderThickness="1" >
-            <TextBlock Text="Move 2" VerticalAlignment="Center" HorizontalAlignment="Center" />
-        </Border>
+        <Grid Grid.Row="4" Grid.ColumnSpan="3" Margin="6">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Row="0" Grid.Column="0" BorderBrush="Black" BorderThickness="1" Padding="5" Margin="2">
+                <TextBlock x:Name="Attack2IconTextBlock" Text="Icon 2"/>
+            </Border>
+            <Border Grid.Row="0" Grid.Column="1" BorderBrush="Black" BorderThickness="1" Margin="2" Padding="5">
+                <TextBlock x:Name="AttackName2NameTextBlock" Text="A2 Name" TextAlignment="Center"/>
+            </Border>
+            <Border Grid.Row="0" Grid.Column="2" BorderBrush="Black" BorderThickness="1" Padding="5" Margin="2">
+                <TextBlock x:Name="Attack2DamageTextblock" Text="A2 Damage"/>
+            </Border>
+            <Border Grid.Row="1" Grid.ColumnSpan="3" Grid.Column="0" BorderBrush="Black" BorderThickness="1" Padding="5" Margin="2">
+                <TextBlock x:Name="Attack2descriptionTextBlock" Text="A2 Description" TextWrapping="Wrap"/>
+            </Border>
+        </Grid>
         <!--Weak/Resist/Retreat-->
-        <Border Grid.Row="5" Grid.ColumnSpan="3" Margin="5" BorderBrush="Black" BorderThickness="1">
-            <TextBlock Text="something some some" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-        </Border>
+        <Grid Grid.Row="5" Grid.ColumnSpan="3" Margin="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1">
+                <TextBlock x:Name="WeaknesTextBlock" Text="Weaknes"/>
+            </Border >
+
+            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1">
+                <TextBlock x:Name="ResistancetextBlock" Text="Resistance"/>
+            </Border>
+            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1">
+                <TextBlock x:Name="RetreatTextBlock" Text="Retreat"/>
+            </Border>
+        </Grid>
+        
         <!--footer-->
-        <Border Grid.Row="6" Grid.ColumnSpan="3" Margin="5" BorderBrush="Black" BorderThickness="1">
-            <TextBlock Text="Footer" HorizontalAlignment="Center" VerticalAlignment="Center" />
-        </Border>
+        <Grid Grid.Row="6" Grid.ColumnSpan="3" Margin="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1">
+                <TextBlock x:Name="SetTextBlock" Text="/SET 12/232"/>
+            </Border>
+            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1">
+                <TextBlock x:Name="CopyTextblock" Text="COPYWRITE TEXT"/>
+            </Border>
+            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1">
+                <TextBlock x:Name="QuoteTextBlock" Text="Jabblalakkskd " TextWrapping="Wrap"/>
+            </Border>
+            
+        </Grid>
+        
+        
 
     </Grid>
 </Window>
